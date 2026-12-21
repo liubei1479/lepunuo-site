@@ -311,12 +311,12 @@
   function initRows() {
     bestEl.innerHTML = bySales(items, 10).map(function (i) { return card(i, "Best Seller"); }).join("");
 
-    /* New Arrivals 取"上架日期最新"的 10 款（launch 由领星开售日期回填），
+    /* New Arrivals 取"上架日期最新"的 20 款（launch 由领星开售日期回填），
        不再按销量排：新款刚上架销量未起量，按销量会永远排在老款之后 */
     var fresh = items
       .filter(function (i) { return i.launch; })
       .sort(function (a, b) { return a.launch < b.launch ? 1 : a.launch > b.launch ? -1 : 0; });
-    newEl.innerHTML = fresh.slice(0, 10).map(function (i) { return card(i, "New"); }).join("");
+    newEl.innerHTML = fresh.slice(0, 20).map(function (i) { return card(i, "New"); }).join("");
     wrapCarousels(document.getElementById("section-best"));
     wrapCarousels(document.getElementById("section-new"));
   }
